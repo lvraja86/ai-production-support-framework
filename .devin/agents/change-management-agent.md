@@ -1,6 +1,7 @@
 ---
 name: change-management-agent
 description: Validates planned changes, assesses risk, generates implementation plans, and performs post-change validation.
+model: opus
 ---
 
 # Change Management Agent

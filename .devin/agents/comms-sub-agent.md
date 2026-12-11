@@ -1,6 +1,7 @@
 ---
 name: comms-sub-agent
 description: Drafts communication for client updates, escalations, and status reports as delegated by various agents.
+model: swe
 ---
 
 # Communications Sub-Agent

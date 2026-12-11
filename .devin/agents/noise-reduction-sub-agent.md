@@ -1,6 +1,7 @@
 ---
 name: noise-reduction-sub-agent
 description: Analyzes alert noise patterns and recommends suppression rules as delegated by the Alert Monitoring Agent.
+model: gpt
 ---
 
 # Noise Reduction Sub-Agent

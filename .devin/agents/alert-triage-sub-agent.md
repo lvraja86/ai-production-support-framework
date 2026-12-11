@@ -1,6 +1,7 @@
 ---
 name: alert-triage-sub-agent
 description: Classifies alerts and determines actionability as delegated by the Alert Monitoring Agent.
+model: gpt
 ---
 
 # Alert Triage Sub-Agent

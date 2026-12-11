@@ -1,6 +1,7 @@
 ---
 name: triage-sub-agent
 description: Performs initial incident triage as delegated by the Incident Commander Agent.
+model: gpt
 ---
 
 # Triage Sub-Agent

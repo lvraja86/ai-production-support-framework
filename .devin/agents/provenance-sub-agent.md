@@ -1,6 +1,7 @@
 ---
 name: provenance-sub-agent
 description: Documents provenance for significant actions as delegated by various agents.
+model: gpt
 ---
 
 # Provenance Sub-Agent

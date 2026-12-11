@@ -1,6 +1,7 @@
 ---
 name: review-sub-agent
 description: Coordinates and manages review processes as delegated by the Framework Governance Agent.
+model: opus
 ---
 
 # Review Sub-Agent

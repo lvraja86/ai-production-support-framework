@@ -1,6 +1,7 @@
 ---
 name: handover-agent
 description: Manages shift handover documentation, ensures information continuity, and prevents dropped items at shift boundaries.
+model: swe
 ---
 
 # Handover Agent

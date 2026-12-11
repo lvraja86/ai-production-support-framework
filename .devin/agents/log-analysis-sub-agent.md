@@ -1,6 +1,7 @@
 ---
 name: log-analysis-sub-agent
 description: Analyzes logs to identify patterns, errors, and root causes as delegated by the Incident Commander Agent.
+model: opus
 ---
 
 # Log Analysis Sub-Agent

@@ -1,6 +1,7 @@
 ---
 name: app-status-collector
 description: Aggregates status information across applications as delegated by the Health Check Agent and Handover Agent.
+model: swe
 ---
 
 # App Status Collector Sub-Agent

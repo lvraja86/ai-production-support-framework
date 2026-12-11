@@ -1,6 +1,7 @@
 ---
 name: raw-file-processor
 description: Processes raw information files for knowledge curation as delegated by the Knowledge Curator Agent.
+model: swe
 ---
 
 # Raw File Processor Sub-Agent

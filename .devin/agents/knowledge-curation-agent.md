@@ -1,6 +1,7 @@
 ---
 name: knowledge-curation-agent
 description: Curates raw information into structured knowledge articles, manages the knowledge base, and ensures knowledge quality.
+model: gpt
 ---
 
 # Knowledge Curator Agent

@@ -1,6 +1,7 @@
 ---
 name: health-check-agent
 description: Executes Start of Day (SOD) and Start of Week (SOW) health checks, monitors system status, and generates health reports.
+model: gpt
 ---
 
 # Health Check Agent

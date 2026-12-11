@@ -1,6 +1,7 @@
 ---
 name: change-validator-sub-agent
 description: Performs pre-change validation as delegated by the Change Management Agent.
+model: opus
 ---
 
 # Change Validator Sub-Agent

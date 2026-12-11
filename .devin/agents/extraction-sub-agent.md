@@ -1,6 +1,7 @@
 ---
 name: extraction-sub-agent
 description: Extracts patterns, lessons, and decisions from interactions as delegated by Knowledge Curator Agent and Memory Management Agent.
+model: gpt
 ---
 
 # Extraction Sub-Agent

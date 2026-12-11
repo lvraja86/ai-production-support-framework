@@ -1,6 +1,7 @@
 ---
 name: incident-analyzer
 description: Analyzes incident patterns and trends as delegated by the Reporting Agent.
+model: opus
 ---
 
 # Incident Analyzer Sub-Agent

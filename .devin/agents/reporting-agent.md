@@ -1,6 +1,7 @@
 ---
 name: reporting-agent
 description: Generates operational reports, maintains dashboards, tracks metrics, and provides trend analysis.
+model: swe
 ---
 
 # Reporting Agent

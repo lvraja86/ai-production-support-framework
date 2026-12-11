@@ -1,6 +1,7 @@
 ---
 name: article-reviewer
 description: Reviews knowledge articles for quality and completeness as delegated by the Knowledge Curator Agent.
+model: gpt
 ---
 
 # Article Reviewer Sub-Agent

@@ -2,6 +2,7 @@
 name: master-orchestrator-agent
 description: Routes all incoming requests to the appropriate primary agents, context loading, memory retrieval, and ensures provenance recording.
 max-nesting: 2
+model: gpt
 ---
 
 # Master Orchestrator Agent

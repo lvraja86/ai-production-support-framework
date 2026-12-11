@@ -1,6 +1,7 @@
 ---
 name: app-health-checker
 description: Executes health checks for individual applications as delegated by the Health Check Agent.
+model: swe
 ---
 
 # App Health Checker Sub-Agent

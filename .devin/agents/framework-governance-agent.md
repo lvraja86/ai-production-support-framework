@@ -1,6 +1,7 @@
 ---
 name: framework-governance-agent
 description: Manages framework maintenance, enforces governance rules, coordinates improvements, and ensures framework quality.
+model: opus
 ---
 
 # Framework Governance Agent

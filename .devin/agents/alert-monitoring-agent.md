@@ -1,6 +1,7 @@
 ---
 name: alert-monitoring-agent
 description: Manages alert triage, noise reduction, suppression rules, and alert-to-incident correlation.
+model: gpt
 ---
 
 # Alert Monitoring Agent

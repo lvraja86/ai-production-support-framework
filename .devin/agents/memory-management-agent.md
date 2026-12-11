@@ -1,6 +1,7 @@
 ---
 name: memory-management-agent
 description: Manages the memory system, ensures memory quality, facilitates memory retrieval, and maintains the memory index.
+model: swe
 ---
 
 # Memory Management Agent

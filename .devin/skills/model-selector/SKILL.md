@@ -151,6 +151,18 @@ Add model selection to routing logic:
 - Post-change validation → Cloud (Tier 2)
 - Risk assessment → Cloud (Tier 3)
 
+## Subagent Model Pinning (Devin)
+
+Cloud model selection for spawned subagents is enforced via the `model:` field in `.devin/agents/*.md` frontmatter — this overrides the default subagent model at spawn time:
+
+| Tier | `model:` value | Agents |
+|------|----------------|--------|
+| Tier 3 (complex/critical) | `opus` | incident-commander, change-management, incident-analyzer, log-analysis, escalation, resolution, framework-governance, review, witness-reviewer + related sub-agents |
+| Tier 2 (moderate) | `gpt` | master-orchestrator, knowledge-curation, alert-monitoring, triage, health-check, provenance + related sub-agents |
+| Tier 1 (routine) | `swe` | handover, reporting, onboarding, memory-management, dashboard, comms, kb-indexer, raw-file-processor, trend-reporter + related sub-agents |
+
+Note: `model:` only accepts Devin cloud models. Local Ollama inference (Tier 1 cost savings) is still invoked on demand via the `local-llm` skill / Ollama MCP tools inside a subagent's workflow — it cannot be pinned as a subagent's `model:`.
+
 ## Fallback Strategy
 
 1. **Try local first** for Tier 1 tasks

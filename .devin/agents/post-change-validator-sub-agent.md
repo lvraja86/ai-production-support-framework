@@ -1,6 +1,7 @@
 ---
 name: post-change-validator-sub-agent
 description: Performs post-change validation as delegated by the Change Management Agent.
+model: opus
 ---
 
 # Post-Change Validator Sub-Agent

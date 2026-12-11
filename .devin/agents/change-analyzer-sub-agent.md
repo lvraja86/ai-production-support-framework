@@ -1,6 +1,7 @@
 ---
 name: change-analyzer-sub-agent
 description: Analyzes change patterns and trends as delegated by the Change Management Agent and Reporting Agent.
+model: opus
 ---
 
 # Change Analyzer Sub-Agent

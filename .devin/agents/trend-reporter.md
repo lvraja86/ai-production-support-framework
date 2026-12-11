@@ -1,6 +1,7 @@
 ---
 name: trend-reporter
 description: Identifies and reports operational trends as delegated by the Reporting Agent.
+model: swe
 ---
 
 # Trend Reporter Sub-Agent

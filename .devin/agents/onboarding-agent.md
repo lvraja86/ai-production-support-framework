@@ -1,6 +1,7 @@
 ---
 name: onboarding-agent
 description: Manages the onboarding of new applications into the support framework, ensuring complete knowledge capture and integration.
+model: swe
 ---
 
 # Onboarding Agent

@@ -1,6 +1,7 @@
 ---
 name: persistence-sub-agent
 description: Persists knowledge and memory entries to storage as delegated by Knowledge Curator Agent and Memory Management Agent.
+model: swe
 ---
 
 # Persistence Sub-Agent

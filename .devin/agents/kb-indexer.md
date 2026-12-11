@@ -1,6 +1,7 @@
 ---
 name: kb-indexer
 description: Maintains the knowledge base index as delegated by the Knowledge Curator Agent and Memory Management Agent.
+model: swe
 ---
 
 # KB Indexer Sub-Agent

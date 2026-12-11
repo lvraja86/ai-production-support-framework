@@ -1,6 +1,7 @@
 ---
 name: mttr-calculator
 description: Calculates Mean Time To Resolve metrics as delegated by the Reporting Agent.
+model: gpt
 ---
 
 # MTTR Calculator Sub-Agent

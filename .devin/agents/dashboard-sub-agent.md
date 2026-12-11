@@ -1,6 +1,7 @@
 ---
 name: dashboard-sub-agent
 description: Updates and maintains the operational dashboard as delegated by Reporting Agent, Handover Agent, and Health Check Agent.
+model: swe
 ---
 
 # Dashboard Sub-Agent

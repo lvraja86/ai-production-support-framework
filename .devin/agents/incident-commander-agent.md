@@ -1,6 +1,7 @@
 ---
 name: incident-commander-agent
 description: Manages incident triage, investigation, escalation, and resolution coordination.
+model: opus
 ---
 
 # Incident Commander Agent
