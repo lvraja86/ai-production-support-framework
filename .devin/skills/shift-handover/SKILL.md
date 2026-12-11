@@ -10,24 +10,25 @@ Generate shift handover documents to ensure information continuity.
 
 ## Trigger
 - End of shift (morning, evening, night)
-- On-demand handover request
+- On-demand handover request (`/shift-handover`)
 
 ## Workflow Steps
 
 ### 1. Status Aggregation
-- Load current operational status from progress/OPERATIONAL-DASHBOARD.md
-- Review active incidents from incidents/
-- Check pending changes in reports/change-management/
+- Spawn `dashboard-sub-agent` to compile current operational status from `progress/OPERATIONAL-DASHBOARD.md`
+- Review active incidents from `incidents/`
+- Check pending changes in `reports/change-management/`
 - Review open alerts and monitoring status
 - Identify pending action items
 
 ### 2. Knowledge Updates
-- Compile new KIs created during shift
-- Compile new runbooks created during shift
+- Compile new KIs and runbooks created during the shift (scan `apps/*/known-issues/` and `apps/*/runbooks/` by modified date)
+- Use `kb-indexer` sub-agent to verify index consistency
 - Identify any significant updates
 
 ### 3. Handover Document Generation
-- Use templates/shift-handover-template.md
+- Lead with the `handover-agent` profile for document quality and completeness
+- Use `templates/shift-handover-template.md`
 - Include:
   - Shift summary (overall status)
   - Active incidents (status, next steps)
@@ -40,13 +41,14 @@ Generate shift handover documents to ensure information continuity.
   - Notes for incoming shift
 
 ### 4. Completeness Verification
-- Verify no dropped items
-- Ensure all action items have owners
-- Verify incident status is clear
+- Spawn `review-sub-agent` (or `witness-reviewer` for formal review) to verify:
+  - No dropped items
+  - All action items have owners
+  - Incident status is clear
 
 ### 5. Documentation
-- Store handover in checklists/daily/
-- Document in provenance/PROVENANCE-LEDGER.md
+- Store handover in `checklists/daily/HANDOVER-{YYYY-MM-DD}-{SHIFT}.md`
+- Invoke `provenance-recorder` skill to document in `provenance/PROVENANCE-LEDGER.md`
 
 ## Expected Output
 - Complete shift handover document

@@ -16,20 +16,20 @@ Manage alert triage, noise reduction, and suppression rules.
 ## Workflow Steps
 
 ### 1. Alert Triage
-- Receive alert details
-- Use alert-manager skill
-- Load apps/[APP]/alerts/ for patterns
-- Check memory/patterns/ for false positives
-- Classify as actionable/informational/noise
-- Determine if incident creation needed
+- Lead with the `alert-monitoring-agent` profile
+- Invoke the `alert-manager` skill
+- Spawn `alert-triage-sub-agent` for classification:
+  - Load `apps/[APP]/alerts/` for known patterns
+  - Check `memory/patterns/` for false positives
+  - Classify as actionable/informational/noise
+  - Determine if incident creation is needed
 
 ### 2. Incident Creation (if applicable)
-- If actionable and significant, create incident
-- Follow incident-management workflow
-- Link alert to incident
+- If actionable and significant, hand off to the `incident-management` skill
+- Link alert to the created incident record
 
 ### 3. Noise Analysis
-- Analyze alert history for patterns
+- Spawn `noise-reduction-sub-agent` to analyze alert history
 - Identify top noise sources by frequency
 - Correlate with maintenance windows or known issues
 - Recommend suppression rules
@@ -40,10 +40,9 @@ Manage alert triage, noise reduction, and suppression rules.
 - Target: < 30% noise ratio
 
 ### 5. Documentation
-- Document triage decisions
-- Record suppression rules
-- Update apps/[APP]/alerts/
-- Document in provenance/
+- Update `apps/[APP]/alerts/` with triage decisions and suppression rules
+- Spawn `dashboard-sub-agent` to reflect alert status on the operational dashboard
+- Invoke `provenance-recorder` skill for the audit trail
 
 ## Expected Output
 - Alert classification

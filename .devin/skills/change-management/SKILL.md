@@ -16,32 +16,32 @@ Review and validate scheduled changes for the day.
 ## Workflow Steps
 
 ### 1. Change Review (Daily)
+- Lead with the `change-management-agent` profile (model: opus)
 - Load scheduled changes for the day
-- For each change:
-  - Load app dependencies from apps/[APP]/
-  - Check change-history/ for similar changes
-  - Assess risk factors
-  - Generate risk score (Low/Medium/High/Critical)
-  - Review implementation plan
-  - Validate backout plan
-- Check for change conflicts
-- Assess cumulative impact
+- For each change, spawn `change-analyzer-sub-agent` (parallel for independent changes):
+  - Load app dependencies from `apps/[APP]/`
+  - Check `change-history/` for similar changes
+  - Assess risk factors and generate risk score (Low/Medium/High/Critical)
+  - Review implementation plan and validate backout plan
+- Check for change conflicts and assess cumulative impact
 - Generate daily change review report
 
 ### 2. Pre-Change Validation
-- Use change-validator skill
-- Analyze dependencies
-- Assess risk and impact
-- Validate implementation and backout plans
-- Document validation in provenance/
+- Invoke the `change-validator` skill
+- Spawn `change-validator-sub-agent` to:
+  - Analyze dependencies
+  - Assess risk and impact
+  - Validate implementation and backout plans
+- Document validation via `provenance-recorder` skill
 
 ### 3. Post-Change Validation
-- Execute health checks on affected systems
-- Compare against pre-change baselines
-- Monitor for post-change incidents
-- Validate expected outcomes
-- Document any issues or deviations
-- Update change-history/
+- Execute health checks on affected systems (use `health-check-runner` skill / `app-health-checker` subagents)
+- Spawn `post-change-validator-sub-agent` to:
+  - Compare against pre-change baselines
+  - Monitor for post-change incidents
+  - Validate expected outcomes
+  - Document issues or deviations
+- Update `apps/[APP]/change-history/`
 
 ## Expected Output
 - Daily change review report

@@ -10,53 +10,52 @@ Execute extended Start of Week health checks with comprehensive infrastructure v
 
 ## Trigger
 - Weekly (Sunday or start of week)
-- On-demand extended health check
+- On-demand extended health check (`/extended-health-check`)
 
 ## Workflow Steps
 
 ### 1. SOD Execution
-- Execute all SOD health checks
-- Follow sod-health-check workflow
+- Lead with the `health-check-agent` profile
+- Invoke the `sod-health-check` skill first — reuse its results as the baseline for extended checks
 
 ### 2. Extended Infrastructure Verification
-- Verify server health across all infrastructure
-- Check disk space and memory utilization
-- Verify network connectivity and latency
-- Check load balancer status
-- Verify firewall and security configurations
+- Spawn `app-health-checker` subagents (parallel across apps) to verify:
+  - Server health across all infrastructure
+  - Disk space and memory utilization
+  - Network connectivity and latency
+  - Load balancer status
+  - Firewall and security configurations
 
 ### 3. Certificate Expiry Analysis
 - Check all SSL/TLS certificates
-- Generate 30/60/90 day expiry outlook
-- Flag certificates expiring soon
-- Recommend renewal actions
+- Spawn `trend-reporter` to generate the 30/60/90 day expiry outlook
+- Flag certificates expiring soon and recommend renewal actions
 
 ### 4. Performance Baseline Comparison
-- Compare current performance against baselines
-- Identify performance degradations
-- Analyze response time trends
+- Compare current performance against baselines in `apps/*/health-checks/`
+- Identify performance degradations and response time trends
 - Check throughput metrics
 
 ### 5. Capacity Review
-- Review current capacity utilization
-- Analyze capacity trends
+- Review current capacity utilization and trends
 - Identify capacity constraints
 - Recommend capacity planning actions
 
 ### 6. Dependency Health Check
-- Verify upstream system availability
-- Verify downstream system connectivity
-- Check third-party service status
-- Validate dependency health
+- Spawn `app-status-collector` subagents to verify:
+  - Upstream system availability
+  - Downstream system connectivity
+  - Third-party service status
+- Validate dependency health per `apps/[APP]/README.md` dependency maps
 
 ### 7. Report Generation
-- Generate comprehensive SOW report using templates/sow-checklist-template.md
+- Generate comprehensive SOW report using `templates/sow-checklist-template.md`
 - Include all SOD results plus extended checks
 - Provide recommendations for any issues
 
 ### 8. Documentation
-- Update progress/OPERATIONAL-DASHBOARD.md
-- Document in provenance/PROVENANCE-LEDGER.md
+- Update `progress/OPERATIONAL-DASHBOARD.md` (via `progress-tracker` skill / `dashboard-sub-agent`)
+- Invoke `provenance-recorder` skill for the audit trail
 
 ## Expected Output
 - Comprehensive SOW health check report

@@ -18,39 +18,42 @@ Manage incident lifecycle from detection through resolution.
 ### 1. Incident Receipt
 - Receive incident notification
 - Record timestamp and source
-- Create incident record in incidents/
+- Create incident record in `incidents/` using the `INC-{YYYYMMDD}-{APP}-{Description}.md` naming convention
 
 ### 2. Initial Triage
-- Use incident-triage skill for classification
-- Load app context from apps/[APP]/
-- Check known-issues/ for recurring problems
-- Check memory/troubleshooting/ for similar issues
-- Assign priority (P1-P4)
-- Assess impact
+- Lead with the `incident-commander-agent` profile (model: opus)
+- Invoke the `incident-triage` skill for classification
+- Spawn `triage-sub-agent` for the detailed assessment:
+  - Load app context from `apps/[APP]/`
+  - Check `known-issues/` for recurring problems
+  - Check `memory/troubleshooting/` for similar issues
+  - Assign priority (P1-P4) and assess impact
 
 ### 3. Investigation
-- Use log-analysis skill if logs available
-- Check recent changes in change-history/
-- Consult runbooks/ for resolution procedures
+- Invoke the `log-analysis` skill if logs are available
+- Spawn `log-analysis-sub-agent` for log correlation
+- Spawn `incident-analyzer` for cross-incident pattern context
+- Check recent changes in `apps/[APP]/change-history/`
+- Consult `apps/[APP]/runbooks/` for resolution procedures
 - Gather relevant metrics and data
 
 ### 4. Resolution
-- Provide resolution guidance using resolution-sub-agent
-- Execute resolution steps (human-led)
+- Spawn `resolution-sub-agent` for resolution guidance
+- Execute resolution steps (human-led for production changes)
 - Validate resolution
 - Document root cause
 
 ### 5. Escalation (if needed)
-- Use escalation-manager skill
-- Prepare escalation package
-- Draft communication for L2/L3
+- Invoke the `escalation-manager` skill
+- Spawn `escalation-sub-agent` to prepare the escalation package
+- Spawn `comms-sub-agent` to draft L2/L3 communication
 - Document escalation
 
 ### 6. Closure
 - Verify resolution
-- Update knowledge base if new issue
-- Extract lessons for memory/
-- Document in provenance/
+- If a new issue: invoke `knowledge-curator` skill to create a KI
+- Invoke `memory-extractor` skill to extract lessons into `memory/lessons/`
+- Invoke `provenance-recorder` skill for the audit trail
 
 ## Expected Output
 - Incident record with timeline

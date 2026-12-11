@@ -11,42 +11,41 @@ Analyze alert situations and patterns to identify systemic issues.
 ## Trigger
 - Monthly
 - Recurring alert patterns detected
-- On-demand situation analysis
+- On-demand situation analysis (`/situation-analysis`)
 
 ## Workflow Steps
 
 ### 1. Situation Data Collection
-- Load alert data from situations/
+- Lead with the `alert-monitoring-agent` profile
+- Load alert data from `situations/` and `apps/*/alerts/`
 - Collect situation reports
-- Aggregate alert patterns
+- Aggregate alert patterns over the period
 
 ### 2. Pattern Analysis
-- Use alert-monitoring agent
-- Identify recurring alert patterns
-- Analyze alert correlations
-- Detect alert cascades
+- Spawn `alert-triage-sub-agent` and `noise-reduction-sub-agent` (parallel) to:
+  - Identify recurring alert patterns
+  - Analyze alert correlations and cascades
+  - Distinguish noise vs signal trends
 
 ### 3. Root Cause Analysis
-- Identify root causes of alert situations
-- Analyze system dependencies
-- Check for configuration issues
-- Identify monitoring gaps
+- Spawn `incident-analyzer` to identify root causes of alert situations:
+  - System dependencies and failure chains
+  - Configuration issues
+  - Monitoring gaps (missing or mis-tuned alerts)
 
 ### 4. Improvement Recommendations
-- Recommend alert tuning
-- Recommend suppression rules
+- Recommend alert tuning and suppression rules (feed into `alert-management` skill)
 - Recommend monitoring improvements
 - Recommend process changes
 
 ### 5. Report Generation
 - Generate situation analysis report
-- Include pattern analysis
-- Include recommendations
+- Include pattern analysis and recommendations
+- Store in `situations/{YYYY-MM}-{APP}-{Description}/`
 
 ### 6. Documentation
-- Store report in situations/
-- Update apps/[APP]/alerts/ with patterns
-- Document in provenance/
+- Update `apps/[APP]/alerts/` with identified patterns
+- Invoke `provenance-recorder` skill for the audit trail
 
 ## Expected Output
 - Situation analysis report

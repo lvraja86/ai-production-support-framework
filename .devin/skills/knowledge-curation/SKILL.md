@@ -9,7 +9,7 @@ description: Transform raw information into structured knowledge articles, maint
 Transform raw information into structured knowledge articles, maintain the knowledge base, and ensure knowledge quality across all applications.
 
 ## Trigger
-- New file in raw/_inbox/
+- New file in `raw/_inbox/`
 - Manual knowledge creation request
 - Incident resolution requiring documentation
 - Knowledge gap identification during operations
@@ -17,13 +17,14 @@ Transform raw information into structured knowledge articles, maintain the knowl
 ## Workflow Steps
 
 ### 1. Raw Information Intake
-- Monitor raw/_inbox/ for new files
+- Lead with the `knowledge-curation-agent` profile
+- Monitor `raw/_inbox/` for new files
 - Receive manual knowledge requests from engineers
 - Identify knowledge gaps during incident resolution
 - Classify source type (incident, maintenance, observation, external)
 
 ### 2. Content Classification
-- Use knowledge-curator skill
+- Invoke the `knowledge-curator` skill
 - Determine article type:
   - Known Issue (KI) - Recurring problems with symptoms, root cause, resolution
   - Runbook - Step-by-step procedures for common operations
@@ -32,25 +33,26 @@ Transform raw information into structured knowledge articles, maintain the knowl
   - Lesson - Lessons learned from incidents
 
 ### 3. Information Extraction
-Extract key information based on article type:
-- **Known Issues**: Symptoms, impact, root cause, resolution steps, prevention measures, related systems
-- **Runbooks**: Prerequisites, step-by-step procedures, validation steps, rollback procedures
-- **Procedures**: Purpose, scope, responsibilities, steps, references
-- **Patterns**: Description, frequency, correlation factors, examples
-- **Lessons**: Context, what happened, why it happened, takeaways, action items
+- Spawn `raw-file-processor` for each raw file
+- Spawn `extraction-sub-agent` to extract key information based on article type:
+  - **Known Issues**: Symptoms, impact, root cause, resolution steps, prevention measures, related systems
+  - **Runbooks**: Prerequisites, step-by-step procedures, validation steps, rollback procedures
+  - **Procedures**: Purpose, scope, responsibilities, steps, references
+  - **Patterns**: Description, frequency, correlation factors, examples
+  - **Lessons**: Context, what happened, why it happened, takeaways, action items
 
 ### 4. Template Application
-- Load appropriate template from templates/
-- Known Issue: templates/known-issue-template.md
-- Runbook: templates/runbook-template.md
+- Load appropriate template from `templates/`
+- Known Issue: `templates/known-issue-template.md`
+- Runbook: `templates/runbook-template.md`
 - Procedure: Use closest applicable template
-- Postmortem: templates/postmortem-template.md
+- Postmortem: `templates/postmortem-template.md`
 
 ### 5. Naming Convention Application
 Apply naming conventions (Appendix G):
-- KI: KI-{APP}-{NNN}-{Short-Title}.md
-- Runbook: RB-{APP}-{Procedure-Name}.md
-- Example: KI-APP1-001-Database-Connection-Timeout.md
+- KI: `KI-{APP}-{NNN}-{Short-Title}.md`
+- Runbook: `RB-{APP}-{Procedure-Name}.md`
+- Example: `KI-APP1-001-Database-Connection-Timeout.md`
 
 ### 6. Article Creation
 - Create structured article using template
@@ -60,50 +62,51 @@ Apply naming conventions (Appendix G):
 - Add related article references
 
 ### 7. Storage and Organization
-- Store in appropriate apps/[APP]/ subdirectory:
-  - Known Issues → apps/[APP]/known-issues/
-  - Runbooks → apps/[APP]/runbooks/
-  - Procedures → apps/[APP]/docs/
-  - Health Checks → apps/[APP]/health-checks/
-- Update apps/[APP]/README.md with new article reference
+- Store in appropriate `apps/[APP]/` subdirectory:
+  - Known Issues → `apps/[APP]/known-issues/`
+  - Runbooks → `apps/[APP]/runbooks/`
+  - Procedures → `apps/[APP]/docs/`
+  - Health Checks → `apps/[APP]/health-checks/`
+- Update `apps/[APP]/README.md` with new article reference
 
 ### 8. Memory System Updates
-- Extract patterns to memory/patterns/
-- Document lessons in memory/lessons/
-- Record decisions in memory/decisions/
-- Update memory/MEMORY-INDEX.md
-- Use memory-extractor skill for systematic extraction
+- Invoke the `memory-extractor` skill for systematic extraction
+- Spawn `persistence-sub-agent` to write entries:
+  - Extract patterns to `memory/patterns/`
+  - Document lessons in `memory/lessons/`
+  - Record decisions in `memory/decisions/`
+- Spawn `kb-indexer` to update `memory/MEMORY-INDEX.md`
 
 ### 9. Raw File Management
-- Move processed file from raw/_inbox/ to raw/_reviewed/
-- Archive obsolete files to raw/_archived/
+- Move processed file from `raw/_inbox/` to `raw/_reviewed/`
+- Archive obsolete files to `raw/_archived/`
 - Maintain audit trail of file movements
 
-### 10. Provenance Documentation
-Document in provenance/PROVENANCE-LEDGER.md:
-- Article created/updated with file path
-- Source and reference information
-- Classification decisions
-- Quality issues identified and resolved
-- Memory updates performed
+### 10. Quality Review
+- Spawn `article-reviewer` (or `review-sub-agent` for formal gate) to verify:
+  - Article completeness and accuracy
+  - Technical correctness
+  - Clarity and actionability
+  - Naming conventions and proper categorization
 
-### 11. Quality Review
-- Verify article completeness and accuracy
-- Check for technical correctness
-- Ensure clarity and actionability
-- Validate naming conventions
-- Confirm proper categorization
-
-### 12. Knowledge Base Indexing
-- Update KB index if applicable
+### 11. Knowledge Base Indexing
+- Spawn `kb-indexer` to update KB index
 - Add search keywords and tags
 - Link related articles
 - Ensure discoverability
 
+### 12. Provenance Documentation
+- Invoke `provenance-recorder` skill to document in `provenance/PROVENANCE-LEDGER.md`:
+  - Article created/updated with file path
+  - Source and reference information
+  - Classification decisions
+  - Quality issues identified and resolved
+  - Memory updates performed
+
 ## Expected Output
-- Structured knowledge article in appropriate apps/ location
+- Structured knowledge article in appropriate `apps/` location
 - Memory system updates (patterns, lessons, decisions)
-- Raw file moved to _reviewed/
+- Raw file moved to `_reviewed/`
 - Provenance ledger entry
 - Updated README/index references
 
@@ -135,12 +138,12 @@ Document in provenance/PROVENANCE-LEDGER.md:
 - Always maintain curation audit trail
 
 ## Integration Points
-- raw/_inbox/ - Incoming raw information
-- apps/[APP]/known-issues/ - Known issues storage
-- apps/[APP]/runbooks/ - Runbooks storage
-- memory/ - Extracted patterns and lessons
-- templates/ - Document templates
-- provenance/PROVENANCE-LEDGER.md - Audit trail
+- `raw/_inbox/` - Incoming raw information
+- `apps/[APP]/known-issues/` - Known issues storage
+- `apps/[APP]/runbooks/` - Runbooks storage
+- `memory/` - Extracted patterns and lessons
+- `templates/` - Document templates
+- `provenance/PROVENANCE-LEDGER.md` - Audit trail
 
 ## Metrics Targets
 - Apps with ≥ 1 KI + 1 runbook: 100%
@@ -149,8 +152,8 @@ Document in provenance/PROVENANCE-LEDGER.md:
 - Raw file processing time: < 24 hours
 
 ## Dependencies
-- knowledge-curator skill
-- knowledge-curation-agent
-- memory-extractor skill
-- templates/ directory
-- apps/ directory structure
+- `knowledge-curator` skill
+- `knowledge-curation-agent` profile
+- `memory-extractor` skill
+- `templates/` directory
+- `apps/` directory structure

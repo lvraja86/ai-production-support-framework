@@ -18,29 +18,31 @@ Curate operational emails and communications into knowledge articles.
 ### 1. Email Collection
 - Review operational emails from the shift
 - Identify emails containing knowledge worth capturing
-- Move relevant emails to raw/_inbox/
+- Move relevant emails to `raw/_inbox/`
 
 ### 2. Content Extraction
-- Use raw-file-processor sub-agent
-- Extract key information from emails
+- Lead with the `knowledge-curation-agent` profile
+- Spawn `raw-file-processor` sub-agent for each collected file
+- Spawn `extraction-sub-agent` to extract key information
 - Classify content type (KI, runbook, procedure, pattern)
 
 ### 3. Knowledge Curation
-- Use knowledge-curator skill
-- Load appropriate template from templates/
+- Invoke the `knowledge-curator` skill
+- Load appropriate template from `templates/`
 - Apply naming conventions
 - Create structured knowledge article
-- Store in apps/[APP]/ subdirectory
+- Store in `apps/[APP]/` subdirectory
+- Spawn `article-reviewer` for quality review before publishing
 
 ### 4. Memory Updates
-- Use memory-extractor skill
-- Extract patterns and lessons
-- Update memory/ with extracted content
-- Update memory/MEMORY-INDEX.md
+- Invoke the `memory-extractor` skill
+- Spawn `extraction-sub-agent` for patterns/lessons
+- Spawn `persistence-sub-agent` to write memory entries
+- Spawn `kb-indexer` to update `memory/MEMORY-INDEX.md`
 
 ### 5. File Management
-- Move processed files to raw/_reviewed/
-- Document curation in provenance/
+- Move processed files to `raw/_reviewed/`
+- Invoke `provenance-recorder` skill for the audit trail
 
 ## Expected Output
 - Knowledge articles created

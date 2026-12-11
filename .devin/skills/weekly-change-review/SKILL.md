@@ -10,40 +10,40 @@ Review all changes from the past week and analyze trends.
 
 ## Trigger
 - Weekly (end of week)
-- On-demand change analysis
+- On-demand change analysis (`/weekly-change-review`)
 
 ## Workflow Steps
 
 ### 1. Change Data Collection
-- Load change data from apps/*/change-history/
+- Lead with the `change-management-agent` profile
+- Load change data from `apps/*/change-history/`
 - Collect all changes from the past week
 - Aggregate change metrics
 
 ### 2. Change Analysis
-- Use change-analyzer-sub-agent
-- Analyze change patterns over the week
-- Calculate success rates
-- Analyze failure causes
-- Track risk trends
-- Identify any patterns or correlations
+- Invoke the `change-validator` skill for assessment criteria
+- Spawn `change-analyzer-sub-agent` (parallel per app where volume warrants):
+  - Analyze change patterns over the week
+  - Calculate success rates
+  - Analyze failure causes
+  - Track risk trends
+  - Identify patterns or correlations
 
 ### 3. Trend Identification
-- Identify increasing or decreasing change volume
-- Track success rate trends
-- Identify high-risk change patterns
-- Detect any systemic issues
+- Spawn `trend-reporter` to identify:
+  - Increasing or decreasing change volume
+  - Success rate trends
+  - High-risk change patterns
+  - Systemic issues
 
 ### 4. Report Generation
 - Generate weekly change review report
-- Include change volume and trends
-- Include success rate analysis
-- Include failure patterns
-- Include recommendations
+- Include change volume and trends, success rate analysis, failure patterns, recommendations
+- Store in `reports/change-management/{YYYY-MM-DD}-weekly-change-review.md`
 
 ### 5. Documentation
-- Store report in reports/change-management/
-- Update progress/OPERATIONAL-DASHBOARD.md
-- Document in provenance/
+- Spawn `dashboard-sub-agent` to update `progress/OPERATIONAL-DASHBOARD.md`
+- Invoke `provenance-recorder` skill for the audit trail
 
 ## Expected Output
 - Weekly change review report

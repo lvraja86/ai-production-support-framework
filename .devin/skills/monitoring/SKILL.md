@@ -16,16 +16,17 @@ Provide continuous monitoring and surveillance during the shift.
 ## Workflow Steps
 
 ### 1. Status Monitoring
-- Load current operational status from progress/OPERATIONAL-DASHBOARD.md
+- Load current operational status from `progress/OPERATIONAL-DASHBOARD.md`
 - Monitor active alerts and incidents
 - Track ongoing changes
 - Watch for anomalies or degradations
 
 ### 2. Alert Surveillance
-- Use eyes-on-glass skill during critical periods
-- Monitor alert queues
-- Identify alert patterns
-- Proactively detect issues
+- Invoke the `eyes-on-glass` skill during critical periods
+- Invoke the `alert-manager` skill for alert queue checks
+- Spawn `alert-triage-sub-agent` for incoming alert classification
+- Spawn `noise-reduction-sub-agent` when alert volume spikes
+- Proactively detect issues and escalate via `incident-management` skill if warranted
 
 ### 3. Status Communication
 - Provide status updates on request
@@ -33,14 +34,12 @@ Provide continuous monitoring and surveillance during the shift.
 - Maintain situational awareness
 
 ### 4. Dashboard Updates
-- Use progress-tracker skill
-- Update progress/OPERATIONAL-DASHBOARD.md with current status
-- Calculate and display key metrics
+- Invoke the `progress-tracker` skill
+- Spawn `dashboard-sub-agent` to update `progress/OPERATIONAL-DASHBOARD.md` with current status and key metrics
 
 ### 5. Documentation
-- Document monitoring activities
-- Record any issues detected
-- Document in provenance/
+- Document monitoring activities and issues detected
+- Invoke `provenance-recorder` skill for the audit trail
 
 ## Expected Output
 - Real-time situational awareness
