@@ -12,11 +12,15 @@ Execute Start of Day health checks for all applications at the beginning of each
 - Beginning of each shift (morning, evening, night)
 - On-demand when requested (`/sod-health-check`)
 
+## Parameters
+- **Shift**: MORNING / EVENING / NIGHT. If not specified by the user, ask before starting — it determines the report filename.
+
 ## Workflow Steps
 
 ### 1. Context Loading
 - Enumerate applications under `apps/` (each app = one subdirectory with `health-checks/`)
 - Load health check configurations from `apps/*/health-checks/`
+- **Empty-state rule**: if an app has no health check configs, fall back to `scripts/sod/sod_config.json` and `scripts/health-checks/url_healthcheck.py`. If no checks exist anywhere, report "no checks configured" for that app — never mark it Healthy without running a check.
 - Load recent incidents from `incidents/`
 - Load recent changes from `apps/*/change-history/`
 
@@ -27,8 +31,9 @@ Execute Start of Day health checks for all applications at the beginning of each
   - Verify monitoring system status
   - Check database connectivity
   - Verify network connectivity
-- Use `app-status-collector` subagents to gather per-app status where checks are read-only API/script calls
+- Use `app-status-collector` subagents to gather read-only status inputs (API/script calls) that feed the health-checker checks
 - Stage raw results in `scripts/sod/staging/`
+- **Failure rule**: if a subagent fails or an endpoint is unreachable, mark that app Degraded/Unknown and continue with remaining apps — a failed check is a finding, not a workflow error. Only abort if context loading itself fails.
 
 ### 3. Status Assessment
 - Aggregate subagent results; determine health status per app (Healthy/Degraded/Down)
