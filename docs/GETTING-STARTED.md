@@ -2,7 +2,7 @@
 
 ## Prerequisites
 - Git repository initialized
-- IDE with AI assistant (Windsurf, Cursor, GitHub Copilot Workspace)
+- IDE with AI assistant (Devin, Cursor, GitHub Copilot Workspace)
 - Python 3.8+ installed (for automation scripts)
 - Basic understanding of markdown
 
@@ -24,8 +24,8 @@ cd support-framework
 
 ## Step 2: Customize AI Identity
 
-### Edit .windsurfrules
-Open `.windsurfrules` and customize for your organization:
+### Edit AGENTS.md
+Open `AGENTS.md` and customize for your organization:
 - Update organization name
 - Adjust role boundaries
 - Customize SLA targets
@@ -150,7 +150,7 @@ Generate my shift handover document for morning
 ## Step 9: Customize Workflows
 
 ### Adjust Workflows
-Review workflows in `.windsurf/workflows/` and customize:
+Review workflows in `.devin/workflows/` and customize:
 - Add your specific procedures
 - Adjust time targets
 - Customize success criteria
@@ -180,7 +180,7 @@ Review templates in `templates/` and customize:
 
 ### Day 1
 - Set up repository
-- Customize .windsurfrules
+- Customize AGENTS.md
 - Add first application
 - Create first KI
 
@@ -211,7 +211,7 @@ Review templates in `templates/` and customize:
 - Review error messages in output
 
 ### AI Assistant Not Loading Rules
-- Verify .windsurfrules is in repository root
+- Verify AGENTS.md is in repository root
 - Check IDE AI assistant configuration
 - Ensure file is valid markdown
 

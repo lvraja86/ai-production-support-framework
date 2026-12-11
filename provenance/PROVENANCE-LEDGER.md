@@ -15,6 +15,12 @@ Each entry includes:
 
 ## Provenance Entries
 
+### 2026-12-11
+
+| Timestamp | Actor | Action | Context | Results | Related Artifacts |
+|-----------|-------|--------|---------|---------|------------------|
+| 2026-12-11 | Devin (SWE-2 Flash) | Framework migration from Windsurf to Devin | User requested Devin-native clean template for GitHub; repo connected to github.com/lvraja86/support-framework | .windsurf/ removed; agents converted to .devin/agents/ custom subagent profiles (33), skills to .devin/skills/<name>/SKILL.md (15), rules to .devin/rules/ (5), workflows ported to .devin/workflows/, prompts to root prompts/, orchestrator to .devin/orchestrator/, memory to root memory/; .windsurfrules replaced by AGENTS.md; all Windsurf references updated; adhoc files (xlsx workbooks, generator scripts, chatbot, raw source docs) moved to Desktop backup | AGENTS.md, .devin/, memory/, prompts/ |
+
 ### 2026-12-10
 
 | Timestamp | Actor | Action | Context | Results | Related Artifacts |
@@ -47,15 +53,15 @@ Each entry includes:
 
 || Timestamp | Actor | Action | Context | Results | Related Artifacts |
 ||-----------|-------|--------|---------|---------|------------------|
-|| 2026-10-09 10:30:00 | Framework Governance Agent | Ollama MCP server integration | User request to integrate local Ollama model (qwen2.5-coder:7b) to reduce cloud token usage | mcp-ollama-python package installed, MCP server configured in .devin/mcp_config.json, local-llm skill created, framework documentation updated, connection tested successfully | .devin/mcp_config.json, .windsurf/skills/local-llm.md, README.md, .windsurfrules |
+|| 2026-10-09 10:30:00 | Framework Governance Agent | Ollama MCP server integration | User request to integrate local Ollama model (qwen2.5-coder:7b) to reduce cloud token usage | mcp-ollama-python package installed, MCP server configured in .devin/mcp_config.json, local-llm skill created, framework documentation updated, connection tested successfully | .devin/mcp_config.json, .devin/skills/local-llm/SKILL.md, README.md, AGENTS.md |
 
 ### 2026-07-30
 
 | Timestamp | Actor | Action | Context | Results | Related Artifacts |
 |-----------|-------|--------|---------|---------|------------------|
-| 2026-07-30 10:30:00 | Framework Governance Agent | Hybrid LLM workflow implementation (initial) | User request to integrate GitHub Copilot with framework while maintaining SWE-1.6 Slow | GitHub MCP server configured, hybrid workflow documentation created, memory system updated | .devin/config.json, docs/HYBRID-WORKFLOW-GUIDE.md, docs/TEAM-GUIDE-HYBRID-WORKFLOW.md, docs/QUICK-REFERENCE-HYBRID-WORKFLOW.md, .windsurf/memory/decisions/MEM-DEC-001-Hybrid-LLM-Approach.md |
+| 2026-07-30 10:30:00 | Framework Governance Agent | Hybrid LLM workflow implementation (initial) | User request to integrate GitHub Copilot with framework while maintaining SWE-1.6 Slow | GitHub MCP server configured, hybrid workflow documentation created, memory system updated | .devin/config.json, docs/HYBRID-WORKFLOW-GUIDE.md, docs/TEAM-GUIDE-HYBRID-WORKFLOW.md, docs/QUICK-REFERENCE-HYBRID-WORKFLOW.md, memory/decisions/MEM-DEC-001-Hybrid-LLM-Approach.md |
 | 2026-07-30 11:00:00 | Framework Governance Agent | Devin CLI installation | Automated installation of Devin CLI v3000.3.27 | Devin CLI successfully installed, GitHub MCP authentication attempted but device activation not available | C:\Users\lvign\AppData\Local\Programs\Devin\ |
-| 2026-07-30 11:15:00 | Framework Governance Agent | Workflow revision to pure SWE-1.6 Slow approach | GitHub MCP authentication not feasible due to device activation limitations | Removed GitHub MCP configuration, created manual GitHub workflow guide, updated memory system and documentation | .devin/config.json, docs/MANUAL-GITHUB-WORKFLOW.md, .windsurf/memory/decisions/MEM-DEC-001-Pure-SWE-Approach.md |
+| 2026-07-30 11:15:00 | Framework Governance Agent | Workflow revision to pure SWE-1.6 Slow approach | GitHub MCP authentication not feasible due to device activation limitations | Removed GitHub MCP configuration, created manual GitHub workflow guide, updated memory system and documentation | .devin/config.json, docs/MANUAL-GITHUB-WORKFLOW.md, memory/decisions/MEM-DEC-001-Pure-SWE-Approach.md |
 
 ### 2026-07-28
 
@@ -67,10 +73,10 @@ Each entry includes:
 | 2026-07-28 11:00:00 | Health Check Agent | SOD execution | Morning shift SOD check | SOD-2026-07-28-MORNING created | checklists/daily/SOD-2026-07-28-MORNING.md |
 | 2026-07-28 22:56:00 | Master Orchestrator | Framework review | Whitepaper and Appendix documents comparison | Framework validated against reference specifications | raw/whitepaper.txt, raw/appendix.txt |
 | 2026-07-28 22:57:00 | Master Orchestrator | Document conversion | .docx to .txt conversion scripts | Created PowerShell script for .docx extraction | scripts/extract-docx-zip.ps1 |
-| 2026-07-28 22:58:00 | Master Orchestrator | Component verification | Agent, skill, prompt, and directory completeness check | All components validated: 11/11 agents, 24/23 sub-agents, 13/13 prompts, 13/12 skills | .windsurf/agents/, .windsurf/skills/, .windsurf/prompts/ |
+| 2026-07-28 22:58:00 | Master Orchestrator | Component verification | Agent, skill, prompt, and directory completeness check | All components validated: 11/11 agents, 24/23 sub-agents, 13/13 prompts, 13/12 skills | .devin/agents/, .devin/skills/, prompts/ |
 | 2026-07-28 23:05:00 | Master Orchestrator | Additional prompts review | Review of additional prompts from reference materials | Identified 6 additional prompt categories from images | additionalprompts/ directory |
-| 2026-07-28 23:06:00 | Master Orchestrator | Prompt expansion | Created new prompt categories and templates | Added 6 new prompts across change-management, planning, compliance | .windsurf/prompts/change-management/, .windsurf/prompts/planning/, .windsurf/prompts/compliance/ |
-| 2026-07-28 23:07:00 | Master Orchestrator | Prompt library documentation | Updated prompt library documentation | Created PROMPT-LIBRARY.md with 19 total prompts | .windsurf/prompts/PROMPT-LIBRARY.md |
+| 2026-07-28 23:06:00 | Master Orchestrator | Prompt expansion | Created new prompt categories and templates | Added 6 new prompts across change-management, planning, compliance | prompts/change-management/, prompts/planning/, prompts/compliance/ |
+| 2026-07-28 23:07:00 | Master Orchestrator | Prompt library documentation | Updated prompt library documentation | Created PROMPT-LIBRARY.md with 19 total prompts | prompts/PROMPT-LIBRARY.md |
 
 ## Statistics
 

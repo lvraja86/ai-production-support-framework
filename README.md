@@ -8,8 +8,8 @@ Your AI assistant is only as good as the operational knowledge you give it. This
 
 ## Key Features
 - **Knowledge-First**: Structured knowledge base for all applications
-- **AI-Augmented**: Leverages IDE-based AI assistants (Windsurf, Cursor, GitHub Copilot Workspace)
-- **SWE-1.6 Slow Powered**: Uses SWE-1.6 Slow for all framework operations with manual GitHub integration
+- **AI-Augmented**: Leverages IDE-based AI assistants (Devin, Cursor, GitHub Copilot Workspace)
+- **Hybrid AI Powered**: Cloud LLM for complex reasoning + local Ollama model for cost-efficient tasks
 - **Automated Workflows**: Daily, weekly, and monthly operational workflows
 - **Provenance Tracking**: Complete audit trail of all significant actions
 - **No Vendor Lock-In**: Uses markdown files and git - no proprietary tools required
@@ -18,16 +18,15 @@ Your AI assistant is only as good as the operational knowledge you give it. This
 
 ### Prerequisites
 - Git repository
-- IDE with AI assistant (Windsurf, Cursor, GitHub Copilot Workspace, or similar)
+- IDE with AI assistant (Devin, Cursor, GitHub Copilot Workspace, or similar)
 - Python 3.8+ (for automation scripts)
 
 ### Setup
 1. Clone this repository
-2. Customize `.windsurfrules` for your organization
+2. Customize `AGENTS.md` for your organization
 3. Add your applications to `apps/` directory
 4. Configure health checks in `scripts/sod/sod_config.json`
-5. Review manual GitHub workflow (see [Manual GitHub Workflow Guide](docs/MANUAL-GITHUB-WORKFLOW.md))
-6. Run your first SOD health check
+5. Run your first SOD health check
 
 ### First SOD Health Check
 ```bash
@@ -38,8 +37,8 @@ python scripts/sod/sod_runner.py --shift MORNING
 
 ```
 support-framework/
-├── .windsurfrules                          # AI identity and rules
-├── .windsurf/                              # AI configuration
+├── AGENTS.md                          # AI identity and rules
+├── .devin/                              # AI configuration
 │   ├── agents/                             # Agent definitions
 │   │   ├── master-orchestrator-agent.md    # Request routing
 │   │   ├── health-check-agent.md            # Health checks
@@ -52,16 +51,17 @@ support-framework/
 │   │   ├── onboarding-agent.md             # App onboarding
 │   │   ├── framework-governance-agent.md   # Framework governance
 │   │   ├── memory-management-agent.md      # Memory system
-│   │   └── sub-agents/                     # 23 sub-agents
-│   ├── skills/                             # 12 AI skills
+│   │   └── ...                             # + 23 sub-agent profiles (flat .md files)
+│   ├── skills/                             # 15 AI skills (<name>/SKILL.md)
 │   ├── workflows/                          # Operational workflows
 │   │   ├── daily/                          # Daily workflows
 │   │   ├── weekly/                         # Weekly workflows
 │   │   └── monthly/                        # Monthly workflows
-│   ├── prompts/                            # 13 prompt templates
 │   ├── rules/                              # Governance rules
 │   ├── orchestrator/                       # Orchestrator config
-│   └── memory/                             # Memory system
+│   └── config.json / mcp_config.json       # Devin configuration
+├── prompts/                                # 13 prompt templates
+├── memory/                                 # Persistent memory system
 ├── apps/                                   # Application knowledge
 │   └── [APP]/                              # Per-application structure
 │       ├── README.md                       # App overview
@@ -89,7 +89,7 @@ support-framework/
 ## Core Components
 
 ### 1. AI Identity and Rules
-`.windsurfrules` defines the AI assistant's identity, capabilities, and mandatory rules. This file is auto-loaded by IDE-based AI assistants.
+`AGENTS.md` defines the AI assistant's identity, capabilities, and mandatory rules. This file is auto-loaded by IDE-based AI assistants.
 
 ### 2. Agent Architecture
 The framework uses a hierarchical agent model:
@@ -98,7 +98,7 @@ The framework uses a hierarchical agent model:
 - **23 Sub-Agents**: Focused specialists for specific tasks
 
 ### 3. AI Skills
-13 reusable AI skills that can be invoked directly or through agents:
+15 reusable AI skills that can be invoked directly (`/skill-name`) or through agents:
 - incident-triage
 - log-analysis
 - health-check-runner
@@ -111,6 +111,8 @@ The framework uses a hierarchical agent model:
 - memory-extractor
 - provenance-recorder
 - progress-tracker
+- witness-reviewer
+- model-selector
 - local-llm (uses Ollama for cost-efficient local inference)
 
 ### 4. Operational Workflows
@@ -289,9 +291,9 @@ Most teams reach Level 2 in 2 weeks and Level 3 in 6 weeks.
 
 The framework uses a hybrid AI approach for optimal cost and performance:
 
-- **Primary LLM**: SWE-1.6 Slow for complex reasoning, framework workflows, and analysis
+- **Primary LLM**: Devin's cloud model for complex reasoning, framework workflows, and analysis
 - **Local LLM**: Ollama (qwen2.5-coder:7b) for cost-efficient tasks via MCP integration
-- **GitHub Integration**: Manual GitHub operations based on AI recommendations
+- **GitHub Integration**: Git + `gh` CLI for version control and repository operations
 
 ### Local LLM Integration
 The framework includes Ollama MCP server integration for local model usage:
@@ -301,9 +303,7 @@ The framework includes Ollama MCP server integration for local model usage:
 - **When NOT to Use**: Complex multi-file refactors, tasks requiring deep reasoning
 - **Configuration**: `.devin/mcp_config.json` with `mcp-ollama-python` package
 - **Skill**: Use the `local-llm` skill to invoke local models
-
-For detailed information on the AI-to-manual workflow, see:
-- [Manual GitHub Workflow Guide](docs/MANUAL-GITHUB-WORKFLOW.md) - Complete workflow documentation
+- **Agents**: Custom subagent profiles in `.devin/agents/` (master orchestrator can spawn them via `max-nesting`)
 
 ## Support and Contribution
 

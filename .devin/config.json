@@ -1,7 +1,7 @@
 {
   "read_config_from": {
     "cursor": true,
-    "windsurf": true,
+    "windsurf": false,
     "claude": true
   }
 }
