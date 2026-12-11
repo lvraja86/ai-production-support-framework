@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/",
+      "transport": "http"
+    },
+    "ollama": {
+      "command": "py",
+      "args": ["-m", "mcp_ollama_python"],
+      "disabled": false
+    }
+  }
+}

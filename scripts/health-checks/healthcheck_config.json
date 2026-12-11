@@ -1,0 +1,22 @@
+{
+  "endpoints": [
+    {
+      "name": "APP1 Health",
+      "url": "http://app1.example.com/health",
+      "expected_status": "200",
+      "timeout": 30
+    },
+    {
+      "name": "APP2 Health",
+      "url": "http://app2.example.com/health",
+      "expected_status": "200",
+      "timeout": 30
+    },
+    {
+      "name": "Load Balancer Health",
+      "url": "http://lb.example.com/health",
+      "expected_status": "200",
+      "timeout": 30
+    }
+  ]
+}

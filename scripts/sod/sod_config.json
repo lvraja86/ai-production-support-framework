@@ -1,0 +1,61 @@
+{
+  "applications": [
+    {
+      "name": "APP1",
+      "checks": [
+        {
+          "type": "http",
+          "name": "Health Endpoint",
+          "target": "http://app1.example.com/health",
+          "expected": "200"
+        },
+        {
+          "type": "tcp",
+          "name": "Database Connectivity",
+          "target": "db1.example.com:5432"
+        },
+        {
+          "type": "http",
+          "name": "API Endpoint",
+          "target": "http://app1.example.com/api",
+          "expected": "200"
+        }
+      ]
+    },
+    {
+      "name": "APP2",
+      "checks": [
+        {
+          "type": "http",
+          "name": "Health Endpoint",
+          "target": "http://app2.example.com/health",
+          "expected": "200"
+        },
+        {
+          "type": "tcp",
+          "name": "Database Connectivity",
+          "target": "db2.example.com:5432"
+        }
+      ]
+    }
+  ],
+  "infrastructure_checks": [
+    {
+      "component": "App Server 1",
+      "type": "tcp",
+      "target": "appserver1.example.com:22"
+    },
+    {
+      "component": "Database Server",
+      "type": "tcp",
+      "target": "db1.example.com:5432"
+    },
+    {
+      "component": "Load Balancer",
+      "type": "http",
+      "target": "http://lb.example.com/health",
+      "expected": "200"
+    }
+  ],
+  "timeout": 30
+}
