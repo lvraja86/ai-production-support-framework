@@ -13,6 +13,10 @@ Manage alert triage, noise reduction, and suppression rules.
 - Noise pattern analysis request
 - Alert suppression rule creation
 
+## Parameters
+- **Alert details / app**: required for triage; if ambiguous, ask before starting
+- **Period**: for noise analysis (default: trailing 7 days)
+
 ## Workflow Steps
 
 ### 1. Alert Triage
@@ -23,6 +27,7 @@ Manage alert triage, noise reduction, and suppression rules.
   - Check `memory/patterns/` for false positives
   - Classify as actionable/informational/noise
   - Determine if incident creation is needed
+- **Failure rule**: if alert details are insufficient to classify, mark as "needs engineer review" and ask — do not guess a classification
 
 ### 2. Incident Creation (if applicable)
 - If actionable and significant, hand off to the `incident-management` skill
@@ -33,6 +38,7 @@ Manage alert triage, noise reduction, and suppression rules.
 - Identify top noise sources by frequency
 - Correlate with maintenance windows or known issues
 - Recommend suppression rules
+- **Empty-state rule**: if no alert history exists for the period, report "insufficient data" rather than concluding noise ratio is healthy
 
 ### 4. Suppression Rule Implementation
 - Implement suppression rules (with human approval)

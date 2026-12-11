@@ -12,6 +12,9 @@ Review all changes from the past week and analyze trends.
 - Weekly (end of week)
 - On-demand change analysis (`/weekly-change-review`)
 
+## Parameters
+- **Week**: default is the current week-to-date; confirm if unspecified
+
 ## Workflow Steps
 
 ### 1. Change Data Collection
@@ -19,6 +22,7 @@ Review all changes from the past week and analyze trends.
 - Load change data from `apps/*/change-history/`
 - Collect all changes from the past week
 - Aggregate change metrics
+- **Empty-state rule**: if no changes exist for the week, report a zero-change week — do not fabricate volume or trends
 
 ### 2. Change Analysis
 - Invoke the `change-validator` skill for assessment criteria

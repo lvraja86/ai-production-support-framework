@@ -13,6 +13,9 @@ Analyze alert situations and patterns to identify systemic issues.
 - Recurring alert patterns detected
 - On-demand situation analysis (`/situation-analysis`)
 
+## Parameters
+- **Period / app scope**: default is the trailing month, all apps; confirm if unspecified
+
 ## Workflow Steps
 
 ### 1. Situation Data Collection
@@ -20,6 +23,7 @@ Analyze alert situations and patterns to identify systemic issues.
 - Load alert data from `situations/` and `apps/*/alerts/`
 - Collect situation reports
 - Aggregate alert patterns over the period
+- **Empty-state rule**: if no alert data exists for the period, report "insufficient data" — do not infer patterns from nothing
 
 ### 2. Pattern Analysis
 - Spawn `alert-triage-sub-agent` and `noise-reduction-sub-agent` (parallel) to:

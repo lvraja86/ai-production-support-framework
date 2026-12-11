@@ -12,10 +12,14 @@ Generate shift handover documents to ensure information continuity.
 - End of shift (morning, evening, night)
 - On-demand handover request (`/shift-handover`)
 
+## Parameters
+- **Shift**: MORNING / EVENING / NIGHT; required for the filename — ask if unspecified
+
 ## Workflow Steps
 
 ### 1. Status Aggregation
 - Spawn `dashboard-sub-agent` to compile current operational status from `progress/OPERATIONAL-DASHBOARD.md`
+- **Empty-state rule**: if the dashboard is missing or stale, compile status directly from `incidents/`, `reports/change-management/`, and `apps/*/change-history/` and note the gap in the handover
 - Review active incidents from `incidents/`
 - Check pending changes in `reports/change-management/`
 - Review open alerts and monitoring status

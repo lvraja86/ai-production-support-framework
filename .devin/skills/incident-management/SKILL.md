@@ -13,6 +13,9 @@ Manage incident lifecycle from detection through resolution.
 - Alert escalation to incident
 - Incident status update
 
+## Parameters
+- **App / incident ID / symptoms**: required for triage; if ambiguous, ask before starting
+
 ## Workflow Steps
 
 ### 1. Incident Receipt
@@ -28,6 +31,7 @@ Manage incident lifecycle from detection through resolution.
   - Check `known-issues/` for recurring problems
   - Check `memory/troubleshooting/` for similar issues
   - Assign priority (P1-P4) and assess impact
+- **Failure rule**: if triage cannot reach a confident classification, assign provisional priority and flag for engineer review — never leave an incident unclassified silently
 
 ### 3. Investigation
 - Invoke the `log-analysis` skill if logs are available

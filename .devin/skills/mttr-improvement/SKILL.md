@@ -12,6 +12,9 @@ Analyze MTTR trends and identify improvement opportunities.
 - Monthly (following `/incident-analysis`)
 - On-demand MTTR analysis (`/mttr-improvement`)
 
+## Parameters
+- **Period**: default is the latest completed month; confirm if unspecified
+
 ## Workflow Steps
 
 ### 1. MTTR Data Collection
@@ -19,6 +22,7 @@ Analyze MTTR trends and identify improvement opportunities.
 - Load MTTR data from the latest incident analysis in `reports/incident-analysis/`
 - Collect historical MTTR data
 - Aggregate by priority and application
+- **Empty-state rule**: if no MTTR data exists, report "insufficient data" and recommend running `/incident-analysis` first — do not estimate MTTR
 
 ### 2. Trend Analysis
 - Spawn `mttr-calculator` sub-agent to:

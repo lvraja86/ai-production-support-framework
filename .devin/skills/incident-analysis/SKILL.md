@@ -12,6 +12,9 @@ Generate comprehensive monthly incident analysis with trends and recommendations
 - Monthly (first week of month)
 - On-demand incident analysis (`/incident-analysis`)
 
+## Parameters
+- **Month**: `YYYY-MM`; default is the previous complete month — confirm if unspecified
+
 ## Workflow Steps
 
 ### 1. Incident Data Collection
@@ -19,6 +22,7 @@ Generate comprehensive monthly incident analysis with trends and recommendations
 - Load incident data from `incidents/`
 - Collect all incidents from the month
 - Aggregate incident metrics
+- **Empty-state rule**: if zero incidents exist for the month, generate the report stating a zero-incident month — do not fabricate analysis
 
 ### 2. MTTR Analysis
 - Spawn `mttr-calculator` sub-agent to:

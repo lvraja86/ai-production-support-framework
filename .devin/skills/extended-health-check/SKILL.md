@@ -12,11 +12,15 @@ Execute extended Start of Week health checks with comprehensive infrastructure v
 - Weekly (Sunday or start of week)
 - On-demand extended health check (`/extended-health-check`)
 
+## Parameters
+- **Week / date scope**: default is the current week; confirm if unspecified
+
 ## Workflow Steps
 
 ### 1. SOD Execution
 - Lead with the `health-check-agent` profile
 - Invoke the `sod-health-check` skill first — reuse its results as the baseline for extended checks
+- **Failure rule**: if SOD partially fails, continue extended checks anyway and carry the failures into the SOW report
 
 ### 2. Extended Infrastructure Verification
 - Spawn `app-health-checker` subagents (parallel across apps) to verify:

@@ -13,18 +13,23 @@ Curate operational emails and communications into knowledge articles.
 - After significant incident
 - After change completion
 
+## Parameters
+- **Time range / source**: which emails or files to curate; if unspecified, default to current shift
+
 ## Workflow Steps
 
 ### 1. Email Collection
 - Review operational emails from the shift
 - Identify emails containing knowledge worth capturing
 - Move relevant emails to `raw/_inbox/`
+- **Empty-state rule**: if no emails contain curatable knowledge, report "nothing to curate" and stop — do not create articles from thin content
 
 ### 2. Content Extraction
 - Lead with the `knowledge-curation-agent` profile
 - Spawn `raw-file-processor` sub-agent for each collected file
 - Spawn `extraction-sub-agent` to extract key information
 - Classify content type (KI, runbook, procedure, pattern)
+- **Failure rule**: if extraction fails for one file, skip it, note it in the report, and continue with the rest
 
 ### 3. Knowledge Curation
 - Invoke the `knowledge-curator` skill

@@ -13,11 +13,15 @@ Review and validate scheduled changes for the day.
 - Pre-change validation request
 - Post-change validation
 
+## Parameters
+- **Date / app scope**: default is today, all apps; confirm if the request implies a different scope
+
 ## Workflow Steps
 
 ### 1. Change Review (Daily)
 - Lead with the `change-management-agent` profile (model: opus)
 - Load scheduled changes for the day
+- **Empty-state rule**: if no changes are scheduled, report "no changes scheduled" and skip to documentation — do not fabricate a review
 - For each change, spawn `change-analyzer-sub-agent` (parallel for independent changes):
   - Load app dependencies from `apps/[APP]/`
   - Check `change-history/` for similar changes
@@ -25,6 +29,7 @@ Review and validate scheduled changes for the day.
   - Review implementation plan and validate backout plan
 - Check for change conflicts and assess cumulative impact
 - Generate daily change review report
+- **Failure rule**: if analysis of one change fails, mark it "analysis incomplete — engineer review" and continue with the rest; never drop a scheduled change silently
 
 ### 2. Pre-Change Validation
 - Invoke the `change-validator` skill

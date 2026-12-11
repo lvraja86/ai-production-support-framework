@@ -36,9 +36,11 @@ Provide continuous monitoring and surveillance during the shift.
 ### 4. Dashboard Updates
 - Invoke the `progress-tracker` skill
 - Spawn `dashboard-sub-agent` to update `progress/OPERATIONAL-DASHBOARD.md` with current status and key metrics
+- **Failure rule**: if a dashboard update fails, log it and retry next cycle — never let a reporting failure interrupt surveillance
 
 ### 5. Documentation
 - Document monitoring activities and issues detected
+- **Empty-state rule**: if no alerts/incients/changes are active, still record a "quiet period" entry — absence of activity is information, not a skipped step
 - Invoke `provenance-recorder` skill for the audit trail
 
 ## Expected Output
