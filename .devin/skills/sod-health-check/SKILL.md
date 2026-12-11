@@ -1,3 +1,8 @@
+---
+name: sod-health-check
+description: Execute Start of Day health checks for all applications at the beginning of each shift.
+---
+
 # SOD Health Check Workflow
 
 ## Purpose

@@ -1,3 +1,8 @@
+---
+name: incident-management
+description: Manage incident lifecycle from detection through resolution.
+---
+
 # Incident Management Workflow
 
 ## Purpose

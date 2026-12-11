@@ -1,3 +1,8 @@
+---
+name: email-curation
+description: Curate operational emails and communications into knowledge articles.
+---
+
 # Email Curation Workflow
 
 ## Purpose

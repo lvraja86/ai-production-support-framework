@@ -1,3 +1,8 @@
+---
+name: weekly-change-review
+description: Review all changes from the past week and analyze trends.
+---
+
 # Weekly Change Review Workflow
 
 ## Purpose

@@ -1,3 +1,8 @@
+---
+name: mttr-improvement
+description: Analyze MTTR trends and identify improvement opportunities.
+---
+
 # MTTR Improvement Workflow
 
 ## Purpose

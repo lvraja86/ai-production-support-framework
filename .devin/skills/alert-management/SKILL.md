@@ -1,3 +1,8 @@
+---
+name: alert-management
+description: Manage alert triage, noise reduction, and suppression rules.
+---
+
 # Alert Management Workflow
 
 ## Purpose

@@ -1,3 +1,8 @@
+---
+name: shift-handover
+description: Generate shift handover documents to ensure information continuity.
+---
+
 # Shift Handover Workflow
 
 ## Purpose

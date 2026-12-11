@@ -1,3 +1,8 @@
+---
+name: knowledge-curation
+description: Transform raw information into structured knowledge articles, maintain the knowledge base, and ensure knowledge quality across all applications.
+---
+
 # Knowledge Curation Workflow
 
 ## Purpose

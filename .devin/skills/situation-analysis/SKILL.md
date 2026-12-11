@@ -1,3 +1,8 @@
+---
+name: situation-analysis
+description: Analyze alert situations and patterns to identify systemic issues.
+---
+
 # Situation Analysis Workflow
 
 ## Purpose

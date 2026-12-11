@@ -1,3 +1,8 @@
+---
+name: extended-health-check
+description: Execute extended Start of Week health checks with comprehensive infrastructure verification.
+---
+
 # Extended Health Check Workflow (SOW)
 
 ## Purpose

@@ -1,3 +1,8 @@
+---
+name: monitoring
+description: Provide continuous monitoring and surveillance during the shift.
+---
+
 # Monitoring Workflow
 
 ## Purpose

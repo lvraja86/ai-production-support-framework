@@ -52,11 +52,11 @@ support-framework/
 │   │   ├── framework-governance-agent.md   # Framework governance
 │   │   ├── memory-management-agent.md      # Memory system
 │   │   └── ...                             # + 23 sub-agent profiles (flat .md files)
-│   ├── skills/                             # 15 AI skills (<name>/SKILL.md)
-│   ├── workflows/                          # Operational workflows
-│   │   ├── daily/                          # Daily workflows
-│   │   ├── weekly/                         # Weekly workflows
-│   │   └── monthly/                        # Monthly workflows
+│   ├── skills/                             # 28 skills (<name>/SKILL.md)
+│   │   ├── incident-triage/                # Capability skills (how)
+│   │   ├── health-check-runner/
+│   │   ├── ...                             # + 13 workflow skills (when/how)
+│   │   └── sod-health-check/               # e.g. /sod-health-check, /shift-handover
 │   ├── rules/                              # Governance rules
 │   ├── orchestrator/                       # Orchestrator config
 │   └── config.json / mcp_config.json       # Devin configuration
@@ -98,28 +98,15 @@ The framework uses a hierarchical agent model:
 - **23 Sub-Agents**: Focused specialists for specific tasks
 
 ### 3. AI Skills
-15 reusable AI skills that can be invoked directly (`/skill-name`) or through agents:
-- incident-triage
-- log-analysis
-- health-check-runner
-- alert-manager
-- knowledge-curator
-- escalation-manager
-- change-validator
-- eyes-on-glass
-- framework-change-analyzer
-- memory-extractor
-- provenance-recorder
-- progress-tracker
-- witness-reviewer
-- model-selector
-- local-llm (uses Ollama for cost-efficient local inference)
+28 invocable skills (`/skill-name`) in two categories:
+- **Capability skills** (15): reusable task procedures — incident-triage, log-analysis, health-check-runner, alert-manager, knowledge-curator, escalation-manager, change-validator, eyes-on-glass, framework-change-analyzer, memory-extractor, provenance-recorder, progress-tracker, witness-reviewer, model-selector, local-llm
+- **Workflow skills** (13): sequential operational workflows that compose agents and skills — sod-health-check, shift-handover, incident-management, alert-management, change-management, email-curation, monitoring, extended-health-check, weekly-change-review, incident-analysis, mttr-improvement, situation-analysis, knowledge-curation
 
 ### 4. Operational Workflows
-Structured workflows for daily, weekly, and monthly operations:
-- **Daily**: SOD health checks, incident management, change management, alert management, shift handover
-- **Weekly**: Extended health checks, weekly change review
-- **Monthly**: Incident analysis, MTTR improvement, situation analysis
+Structured workflows for daily, weekly, and monthly operations (invocable as skills):
+- **Daily**: `/sod-health-check`, `/incident-management`, `/change-management`, `/alert-management`, `/shift-handover`, `/monitoring`, `/email-curation`
+- **Weekly**: `/extended-health-check`, `/weekly-change-review`
+- **Monthly**: `/incident-analysis`, `/mttr-improvement`, `/situation-analysis`
 
 ### 5. Document Templates
 8+ templates for consistent artifact creation:

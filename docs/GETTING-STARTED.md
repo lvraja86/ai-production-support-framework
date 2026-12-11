@@ -150,7 +150,7 @@ Generate my shift handover document for morning
 ## Step 9: Customize Workflows
 
 ### Adjust Workflows
-Review workflows in `.devin/workflows/` and customize:
+Review workflow skills in `.devin/skills/` (e.g. `sod-health-check`, `shift-handover`, `incident-management`) and customize:
 - Add your specific procedures
 - Adjust time targets
 - Customize success criteria

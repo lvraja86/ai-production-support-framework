@@ -18,8 +18,7 @@ You also have access to an Ollama MCP server for local model inference to reduce
 ## Framework Structure
 - apps/ - Per-application knowledge (known issues, runbooks, health checks)
 - .devin/agents/ - Agent definitions (master orchestrator + 10 primary agents + 23 sub-agents)
-- .devin/skills/ - 15 reusable AI skills
-- .devin/workflows/ - Operational workflows (daily/weekly/monthly)
+- .devin/skills/ - 28 reusable skills: 15 capability skills + 13 invocable workflow skills (sod-health-check, shift-handover, incident-management, etc.)
 - .devin/rules/ - Governance rules
 - .devin/orchestrator/ - Orchestrator configuration
 - prompts/ - 13 reusable prompt templates

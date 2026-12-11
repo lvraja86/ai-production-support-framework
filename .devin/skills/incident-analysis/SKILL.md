@@ -1,3 +1,8 @@
+---
+name: incident-analysis
+description: Generate comprehensive monthly incident analysis with trends and recommendations.
+---
+
 # Monthly Incident Analysis Workflow
 
 ## Purpose

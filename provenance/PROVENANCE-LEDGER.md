@@ -19,7 +19,8 @@ Each entry includes:
 
 | Timestamp | Actor | Action | Context | Results | Related Artifacts |
 |-----------|-------|--------|---------|---------|------------------|
-| 2026-12-11 | Devin (SWE-2 Flash) | Framework migration from Windsurf to Devin | User requested Devin-native clean template for GitHub; repo connected to github.com/lvraja86/support-framework | .windsurf/ removed; agents converted to .devin/agents/ custom subagent profiles (33), skills to .devin/skills/<name>/SKILL.md (15), rules to .devin/rules/ (5), workflows ported to .devin/workflows/, prompts to root prompts/, orchestrator to .devin/orchestrator/, memory to root memory/; .windsurfrules replaced by AGENTS.md; all Windsurf references updated; adhoc files (xlsx workbooks, generator scripts, chatbot, raw source docs) moved to Desktop backup | AGENTS.md, .devin/, memory/, prompts/ |
+| 2026-12-11 | Devin (SWE-2 Flash) | Framework migration from Windsurf to Devin | User requested Devin-native clean template for GitHub; repo connected to github.com/lvraja86/support-framework | .windsurf/ removed; agents converted to .devin/agents/ custom subagent profiles (33) with model: pins, skills to .devin/skills/<name>/SKILL.md, rules to .devin/rules/, prompts to root prompts/, orchestrator to .devin/orchestrator/, memory to root memory/; .windsurfrules replaced by AGENTS.md; all Windsurf references updated; adhoc files moved to Desktop backup | AGENTS.md, .devin/, memory/, prompts/ |
+| 2026-12-11 | Devin (SWE-2 Flash) | Workflows converted to invocable skills; model pinning tuned | Devin has no executable workflows feature — .devin/workflows/ was passive docs; user confirmed workflow-as-skill model | 13 workflow files converted to .devin/skills/<name>/SKILL.md (28 skills total); .devin/workflows/ deleted; subagent models pinned via frontmatter (opus×3, gpt×20, swe×10); agent-model-pinning rule added | .devin/skills/, .devin/agents/, .devin/rules/agent-model-pinning.md |
 
 ### 2026-12-10
 
