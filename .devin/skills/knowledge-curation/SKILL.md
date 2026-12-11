@@ -54,46 +54,47 @@ Apply naming conventions (Appendix G):
 - Runbook: `RB-{APP}-{Procedure-Name}.md`
 - Example: `KI-APP1-001-Database-Connection-Timeout.md`
 
-### 6. Article Creation
-- Create structured article using template
+### 6. Article Draft Creation
+- Create the article as a draft in `raw/_reviewed/` (do NOT publish to `apps/` yet)
 - Ensure all required sections are complete
 - Verify technical accuracy
 - Include relevant tags and keywords for searchability
 - Add related article references
 
-### 7. Storage and Organization
-- Store in appropriate `apps/[APP]/` subdirectory:
+### 7. Quality Review (publish gate)
+- Spawn `article-reviewer` (or `review-sub-agent` for formal gate) to verify:
+  - Article completeness and accuracy
+  - Technical correctness
+  - Clarity and actionability
+  - Naming conventions and proper categorization
+- If review fails: fix issues and re-review, or mark as draft for engineer review — do not proceed to publish
+
+### 8. Storage and Organization (publish approved articles only)
+- Move the approved article from `raw/_reviewed/` to the appropriate `apps/[APP]/` subdirectory:
   - Known Issues → `apps/[APP]/known-issues/`
   - Runbooks → `apps/[APP]/runbooks/`
   - Procedures → `apps/[APP]/docs/`
   - Health Checks → `apps/[APP]/health-checks/`
 - Update `apps/[APP]/README.md` with new article reference
 
-### 8. Memory System Updates
+### 9. Memory System Updates
 - Invoke the `memory-extractor` skill for systematic extraction
 - Spawn `persistence-sub-agent` to write entries:
   - Extract patterns to `memory/patterns/`
   - Document lessons in `memory/lessons/`
   - Record decisions in `memory/decisions/`
-- Spawn `kb-indexer` to update `memory/MEMORY-INDEX.md`
 
-### 9. Raw File Management
+### 10. Knowledge Base Indexing
+- Spawn `kb-indexer` once to handle all indexing:
+  - Update `memory/MEMORY-INDEX.md`
+  - Add search keywords and tags to the published article
+  - Link related articles
+  - Ensure discoverability
+
+### 11. Raw File Management
 - Move processed file from `raw/_inbox/` to `raw/_reviewed/`
 - Archive obsolete files to `raw/_archived/`
 - Maintain audit trail of file movements
-
-### 10. Quality Review
-- Spawn `article-reviewer` (or `review-sub-agent` for formal gate) to verify:
-  - Article completeness and accuracy
-  - Technical correctness
-  - Clarity and actionability
-  - Naming conventions and proper categorization
-
-### 11. Knowledge Base Indexing
-- Spawn `kb-indexer` to update KB index
-- Add search keywords and tags
-- Link related articles
-- Ensure discoverability
 
 ### 12. Provenance Documentation
 - Invoke `provenance-recorder` skill to document in `provenance/PROVENANCE-LEDGER.md`:
