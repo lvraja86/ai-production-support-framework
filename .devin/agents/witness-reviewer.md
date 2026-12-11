@@ -1,7 +1,7 @@
----
+﻿---
 name: witness-reviewer
 description: Conducts quality reviews and witness reviews as delegated by Framework Governance Agent and Reporting Agent.
-model: opus
+model: gpt
 ---
 
 # Witness Reviewer Sub-Agent

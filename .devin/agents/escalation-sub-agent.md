@@ -1,7 +1,7 @@
----
+﻿---
 name: escalation-sub-agent
 description: Prepares escalation packages as delegated by the Incident Commander Agent.
-model: opus
+model: gpt
 ---
 
 # Escalation Sub-Agent

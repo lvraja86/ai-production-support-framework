@@ -1,7 +1,7 @@
----
+﻿---
 name: resolution-sub-agent
 description: Provides resolution guidance and troubleshooting steps as delegated by the Incident Commander Agent.
-model: opus
+model: gpt
 ---
 
 # Resolution Sub-Agent
